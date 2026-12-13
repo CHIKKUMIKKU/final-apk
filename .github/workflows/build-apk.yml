@@ -25,7 +25,10 @@ jobs:
 
       - name: Build Debug APK
         run: |
-          if [ -f Sangly-Android-Repo.zip ]; then
+          if [ -f Snagly-Android-Repo.zip ]; then
+            unzip -o Snagly-Android-Repo.zip -d project
+            cd project && gradle assembleDebug
+          elif [ -f Sangly-Android-Repo.zip ]; then
             unzip -o Sangly-Android-Repo.zip -d project
             cd project && gradle assembleDebug
           elif [ -f FastDownloader-Android-Repo.zip ]; then
@@ -42,12 +45,12 @@ jobs:
 
       - uses: actions/upload-artifact@v4
         with:
-          name: Sangly-APKs
+          name: Snagly-APKs
           path: release-apks/*.apk
           compression-level: 0
 
       - uses: softprops/action-gh-release@v2
         with:
           tag_name: build-${{ github.run_number }}
-          name: Sangly Build #${{ github.run_number }}
+          name: Snagly Build #${{ github.run_number }}
           files: release-apks/*.apk
