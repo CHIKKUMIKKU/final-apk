@@ -27,15 +27,15 @@ jobs:
         run: |
           if [ -f Snagly-Android-Repo.zip ]; then
             unzip -o Snagly-Android-Repo.zip -d project
-            cd project && gradle assembleDebug
+            cd project && gradle assembleDebug --stacktrace
           elif [ -f Sangly-Android-Repo.zip ]; then
             unzip -o Sangly-Android-Repo.zip -d project
-            cd project && gradle assembleDebug
+            cd project && gradle assembleDebug --stacktrace
           elif [ -f FastDownloader-Android-Repo.zip ]; then
             unzip -o FastDownloader-Android-Repo.zip -d project
-            cd project && gradle assembleDebug
+            cd project && gradle assembleDebug --stacktrace
           else
-            gradle assembleDebug
+            gradle assembleDebug --stacktrace
           fi
 
       - name: Collect APKs
