@@ -24,19 +24,25 @@ jobs:
           gradle-version: '8.4'
 
       - name: Build Debug APK
+        shell: bash
         run: |
           if [ -f Snagly-Android-Repo.zip ]; then
             unzip -o Snagly-Android-Repo.zip -d project
-            cd project && gradle assembleDebug --stacktrace
+            cd project && gradle assembleDebug --console=plain 2>&1 | tee ../build.log; exit ${PIPESTATUS[0]}
           elif [ -f Sangly-Android-Repo.zip ]; then
             unzip -o Sangly-Android-Repo.zip -d project
-            cd project && gradle assembleDebug --stacktrace
+            cd project && gradle assembleDebug --console=plain 2>&1 | tee ../build.log; exit ${PIPESTATUS[0]}
           elif [ -f FastDownloader-Android-Repo.zip ]; then
             unzip -o FastDownloader-Android-Repo.zip -d project
-            cd project && gradle assembleDebug --stacktrace
+            cd project && gradle assembleDebug --console=plain 2>&1 | tee ../build.log; exit ${PIPESTATUS[0]}
           else
-            gradle assembleDebug --stacktrace
+            gradle assembleDebug --console=plain 2>&1 | tee build.log; exit ${PIPESTATUS[0]}
           fi
+
+      - name: Show real errors
+        if: failure()
+        run: |
+          grep -hE "^e: |error:|What went wrong|Execution failed|AAPT|Manifest merger|Could not resolve" -A4 build.log project/build.log 2>/dev/null | head -80
 
       - name: Collect APKs
         run: |
